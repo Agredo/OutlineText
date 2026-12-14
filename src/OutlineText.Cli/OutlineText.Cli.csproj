@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\OutlineText\OutlineText.csproj" />
+    <ProjectReference Include="..\OutlineText.Tesseract\OutlineText.Tesseract.csproj" />
+  </ItemGroup>
+
+</Project>

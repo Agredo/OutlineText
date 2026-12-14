@@ -1,0 +1,48 @@
+name: Build & Test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build & Test
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+
+      - name: Tesseract mit deutschen Sprachdaten
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends tesseract-ocr tesseract-ocr-deu
+          tesseract --version
+
+      - name: Build
+        run: dotnet build OutlineText.slnx -c Release
+
+      - name: Test
+        run: dotnet test OutlineText.slnx -c Release --no-build --logger "console;verbosity=normal"
+
+      - name: Lesen der Testseiten (Ausgabe)
+        run: |
+          for page in zeitung blocksatz; do
+            echo "::group::$page"
+            dotnet run --project src/OutlineText.Cli -c Release --no-build -- "tests/OutlineText.Tests/Fixtures/$page.json"
+            echo "::endgroup::"
+          done
+
+      - name: Pakete
+        run: dotnet pack OutlineText.slnx -c Release --no-build -o artifacts
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: packages
+          path: artifacts/*.nupkg

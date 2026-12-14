@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <PackageId>OutlineText.Tesseract</PackageId>
+    <Description>Text recogniser for OutlineText that runs the Tesseract command line tool - no native binding, any installed Tesseract 4 or 5 will do.</Description>
+    <PackageTags>ocr;tesseract;outlinetext</PackageTags>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\OutlineText\OutlineText.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="OutlineText.Tests" />
+  </ItemGroup>
+
+</Project>

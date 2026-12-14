@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/OutlineText/OutlineText.csproj" />
+    <Project Path="src/OutlineText.Tesseract/OutlineText.Tesseract.csproj" />
+    <Project Path="src/OutlineText.Cli/OutlineText.Cli.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/OutlineText.Tests/OutlineText.Tests.csproj" />
+  </Folder>
+</Solution>
