@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <PackageId>OutlineText</PackageId>
+    <Description>Recovers text from glyph outlines - vector layers of e-papers, PDFs and SVGs whose text was converted to paths - with its position on the page.</Description>
+    <PackageTags>ocr;outlines;vector;glyphs;pdf;svg;text-extraction</PackageTags>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="OutlineText.Tests" />
+  </ItemGroup>
+
+</Project>

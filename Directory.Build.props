@@ -1,0 +1,23 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+
+    <Authors>Agredo</Authors>
+    <PackageProjectUrl>https://github.com/Agredo/OutlineText</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/Agredo/OutlineText</RepositoryUrl>
+    <Version>0.1.0</Version>
+  </PropertyGroup>
+
+  <!-- Tests (nur tests/) -->
+  <PropertyGroup>
+    <MicrosoftNetTestSdkVersion>18.13.0</MicrosoftNetTestSdkVersion>
+    <XunitVersion>2.9.3</XunitVersion>
+    <XunitRunnerVisualStudioVersion>3.1.5</XunitRunnerVisualStudioVersion>
+  </PropertyGroup>
+</Project>
