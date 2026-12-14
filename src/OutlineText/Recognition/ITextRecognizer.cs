@@ -13,5 +13,12 @@ public sealed record RecognizedWord(string Text, Rect Box, double Confidence);
 /// </summary>
 public interface ITextRecognizer
 {
+    /// <summary>
+    /// The largest width and height, in pixels, of an image the recogniser accepts. Taller pages are
+    /// spread over several sheets, and a line wider than this is drawn smaller. Tesseract takes far
+    /// more than a page needs; the Windows OCR stops at <c>OcrEngine.MaxImageDimension</c>.
+    /// </summary>
+    int MaxImageSize => 16000;
+
     Task<IReadOnlyList<RecognizedWord>> RecognizeAsync(GrayImage image, CancellationToken cancellationToken = default);
 }

@@ -52,7 +52,7 @@ public sealed class OutlineTextEngine
         }
 
         var consensus = new ConsensusReader(SignatureOf);
-        var sheets = lines.Count == 0 ? [] : LineSheet.Draw(page, lines);
+        var sheets = lines.Count == 0 ? [] : LineSheet.Draw(page, lines, recognizer.MaxImageSize);
 
         foreach (var sheet in sheets)
         {

@@ -26,23 +26,26 @@ internal sealed class LineSheet
     public IReadOnlyList<Slot> Slots => slots;
 
     /// <summary>
-    /// Draws lines onto sheets no taller than <paramref name="maxHeight"/> pixels; long pages give
-    /// several sheets.
+    /// Draws lines onto sheets no wider and no taller than <paramref name="maxSize"/> pixels; long pages
+    /// give several sheets, and a line too wide for the sheet at the usual glyph height is drawn smaller.
     /// </summary>
-    public static IReadOnlyList<LineSheet> Draw(OutlinePage page, IReadOnlyList<LayoutLine> lines, int maxHeight = 16000)
+    public static IReadOnlyList<LineSheet> Draw(OutlinePage page, IReadOnlyList<LayoutLine> lines, int maxSize = 16000)
     {
         List<LineSheet> sheets = [];
         List<(LayoutLine Line, double Scale, int Height, int Width)> pending = [];
         var height = Margin;
+        var room = Math.Max(maxSize - 2 * Margin - 4, 1);
 
         foreach (var line in lines)
         {
-            var scale = GlyphHeight / Math.Max(line.Size, 1e-9);
-            var slotHeight = (int)Math.Ceiling(line.Bounds.Height * scale) + 2;
+            var scale = Math.Min(
+                GlyphHeight / Math.Max(line.Size, 1e-9),
+                room / Math.Max(line.Bounds.Width, 1e-9));
+            var slotHeight = Math.Min((int)Math.Ceiling(line.Bounds.Height * scale) + 2, room);
             var slotWidth = (int)Math.Ceiling(line.Bounds.Width * scale) + 2;
             var advance = slotHeight + (int)(GlyphHeight * 0.9);
 
-            if (pending.Count > 0 && height + advance + Margin > maxHeight)
+            if (pending.Count > 0 && height + advance + Margin > maxSize)
             {
                 sheets.Add(Render(page, pending));
                 pending.Clear();
