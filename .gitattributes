@@ -1,0 +1,2 @@
+# Testseiten und Sollwerte werden zeichengenau verglichen: nie in CRLF umwandeln.
+tests/**/Fixtures/* text eol=lf

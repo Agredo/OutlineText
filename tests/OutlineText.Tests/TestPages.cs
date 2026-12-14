@@ -12,7 +12,7 @@ internal static class TestPages
 
     /// <summary>The text the fixture was set from, one paragraph per block.</summary>
     public static string[] ExpectedBlocks(string name) =>
-        File.ReadAllText(FixturePath(name + ".txt")).Trim().Split("\n\n");
+        File.ReadAllText(FixturePath(name + ".txt")).ReplaceLineEndings("\n").Trim().Split("\n\n");
 
     public static Outline Box(double width, double height) =>
         Outline.FromSvgPath(FormattableString.Invariant($"M0 0 H{width} V{height} H0 Z"));
